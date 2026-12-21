@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ordinary Ad Teardown</title>
+<meta name="description" content="All 19 of The Ordinary's live video ads, reviewed and ranked, then checked against real Instagram audiences. By Leyla Abugosh.">
+<meta property="og:title" content="The Ordinary's best ads put a real person on camera">
+<meta property="og:description" content="All 19 of The Ordinary's live video ads, reviewed and ranked, then checked against real Instagram audiences. By Leyla Abugosh.">
+<meta property="og:image" content="https://abugoshdaniel-alt.github.io/ad-teardown/thumb.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://abugoshdaniel-alt.github.io/ad-teardown/">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0d0d);--ink:light-dark(#111111,#f2f2f2);--mut:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#e4e4e4,#2a2a2a);--soft:light-dark(#f5f5f3,#171717);--acc:light-dark(#d4372c,#ff6a5c);--ok:light-dark(#111111,#f2f2f2);--sel:light-dark(#111111,#f2f2f2);--selink:light-dark(#ffffff,#0d0d0d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.band{padding-inline:max(4vw,16px);max-width:1320px;margin:0 auto}
+header{border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px;flex-wrap:wrap}
+.logo{font-family:"Inter Tight";font-weight:700;font-size:18px;letter-spacing:-.01em}
+.logo span{color:var(--mut);font-weight:500}
+.brands{display:flex;gap:8px;flex-wrap:wrap}
+.brands button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;cursor:pointer}
+.brands button[aria-pressed=true]{background:var(--sel);color:var(--selink);border-color:var(--sel)}
+.brands button:disabled{color:var(--mut);cursor:default}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;padding-block:32px 28px;align-items:end}
+.hero h1{font-size:clamp(32px,4.4vw,50px);letter-spacing:-.02em}
+.hero p{color:var(--mut);margin:12px 0 0;max-width:62ch}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.figs div{background:var(--bg);padding:14px 16px}
+.figs b{display:block;font-family:"Inter Tight";font-size:30px;line-height:1.1}
+.figs b.a{color:var(--acc)}
+.figs small{color:var(--mut);font-size:13px;line-height:1.3;display:block}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-block:14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
+.bar label{font-size:14px;color:var(--mut)}
+select{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{min-height:44px;padding:0 14px;border:0;background:none;cursor:pointer;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--sel);color:var(--selink)}
+.count{margin-left:auto;font-size:14px;color:var(--mut)}
+main{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:28px;padding-block:20px 60px}
+#list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+#list button{display:grid;grid-template-columns:28px 56px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:10px;border-radius:10px;cursor:pointer}
+#list button:hover{background:var(--soft)}
+#list button[aria-current=true]{background:var(--soft);outline:1px solid var(--ink)}
+.rk{font-size:13px;color:var(--mut);text-align:right}
+.th{width:56px;height:72px;object-fit:cover;border-radius:6px;background:var(--soft);display:block}
+.nm{font-weight:600;font-size:15px;line-height:1.25}
+.sub{font-size:13px;color:var(--mut);line-height:1.35;margin-top:3px}
+.sc{font-family:"Inter Tight";font-weight:700;font-size:24px;text-align:right;line-height:1}
+.sc small{display:block;font:500 12px Inter;color:var(--mut);margin-top:4px}
+.cap{color:var(--acc)}
+.mini{height:4px;background:var(--line);border-radius:2px;margin-top:6px;overflow:hidden}
+.mini i{display:block;height:100%;background:var(--ink)}
+#detail{position:sticky;top:90px;align-self:start}
+.dh{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;align-items:start}
+.dh img{width:150px;aspect-ratio:9/16;object-fit:cover;border-radius:10px;background:var(--soft)}
+.dh h2{font-size:clamp(26px,3vw,36px);letter-spacing:-.01em}
+.meta{font-size:14px;color:var(--mut);margin-top:8px}
+.big{display:flex;gap:28px;flex-wrap:wrap;margin-top:18px;align-items:flex-end}
+.big b{font-family:"Inter Tight";font-size:48px;line-height:1}
+.big small{display:block;font-size:13px;color:var(--mut)}
+.pill{display:inline-block;font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--acc);color:var(--acc);margin-top:12px}
+.links{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;font-size:14px}
+section.box{border-top:1px solid var(--line);padding-top:18px;margin-top:22px}
+section.box h3{font-size:18px;margin-bottom:12px}
+.parts{display:flex;flex-direction:column;gap:12px}
+.pt{display:grid;grid-template-columns:120px minmax(0,1fr) 64px;gap:12px;align-items:center}
+.pt span{font-size:14px}
+.pt em{font-style:normal;font-size:14px;text-align:right;color:var(--mut)}
+.track{height:12px;background:var(--soft);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--ink)}
+.track i.lo{background:var(--acc)}
+.why{grid-column:2/4;font-size:14px;color:var(--mut);margin-top:-6px}
+.ig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.ig div{background:var(--bg);padding:12px 14px}
+.ig b{display:block;font-family:"Inter Tight";font-size:24px}
+.ig small{font-size:13px;color:var(--mut)}
+.note{font-size:13px;color:var(--mut);margin-top:8px}
+ul.fl{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:15px}
+ul.fl q{font-weight:600}
+.tr{font-size:15px;background:var(--soft);padding:14px 16px;border-radius:8px;white-space:pre-line}
+.cues{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.cue{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px}
+.cue b{font-weight:600}
+.cue b.s{color:var(--acc)}
+details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.cmp{display:flex;flex-direction:column;gap:10px}
+.cr{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center;font-size:14px}
+.cr .track{height:16px}
+.cr.h{color:var(--mut);font-size:13px}
+.howto{background:var(--soft);border-radius:10px;padding:18px 20px;font-size:15px}
+.howto ol{margin:8px 0 0;padding-left:20px}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding-block:20px 40px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}main{grid-template-columns:minmax(0,1fr)}#detail{position:static}}
+@media(max-width:520px){.dh{grid-template-columns:96px minmax(0,1fr)}.dh img{width:96px}.ig{grid-template-columns:repeat(2,minmax(0,1fr))}.pt{grid-template-columns:90px minmax(0,1fr) 54px}.cr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cr>span:first-child{grid-column:1/3}.figs b{font-size:24px}}
+
+.ov{position:fixed;inset:0;background:#0b0b0b;z-index:10;display:none;overflow:auto;color:#f2f2f2}
+.ov.on{display:block}
+.ovin{max-width:1100px;margin:0 auto;padding:16px max(3vw,16px) 40px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:start}
+.ovtop{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ovtop h2{font-size:22px}
+.ovtop button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #555;background:none;color:#f2f2f2;cursor:pointer}
+.stage{position:relative;height:min(78vh,720px);border-radius:10px;overflow:hidden;background:#000}
+.stage video{display:block;width:100%;height:100%}
+.hud{position:absolute;inset:0;pointer-events:none}
+.fbox{position:absolute;border:1.5px solid rgba(123,224,176,.9);border-radius:4px;transition:all .12s linear;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.ebox{position:absolute;border:1.5px solid #ffd166;border-radius:3px;transition:all .12s linear}
+.scan{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(123,224,176,.7),transparent);animation:scan 2.6s linear infinite}
+@keyframes scan{from{top:0}to{top:100%}}
+@media(prefers-reduced-motion:reduce){.scan{display:none}.fbox,.ebox{transition:none}}
+.sub2{position:absolute;left:8px;right:8px;bottom:56px;text-align:center;font:600 15px/1.3 Inter;text-shadow:0 1px 3px #000}
+.meter{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(0,0,0,.6);border-radius:8px;padding:6px 10px;font-size:12px}
+.meter .mt{height:6px;border-radius:3px;background:linear-gradient(90deg,#ff7b6b,#888 50%,#7be0b0);position:relative;margin-top:4px}
+.meter .mt i{position:absolute;top:-4px;width:4px;height:14px;background:#fff;border-radius:2px;transition:left .3s;transform:translateX(-2px)}
+.side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.chip{border:1px solid #333;border-radius:10px;padding:10px 12px;background:#141414;transition:border-color .2s}
+.chip.live{border-color:#bbb}
+.chip b{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.chip b span{font-weight:500;font-size:12px;padding:1px 8px;border-radius:999px;background:#2a2a2a;color:#aaa}
+.chip b span.natural{background:#7be0b0;color:#062}
+.chip b span.polished{background:#ff7b6b;color:#300}
+.chip p{margin:6px 0 0;font-size:14px;color:#ccc;line-height:1.4}
+.tl{grid-column:1/-1;position:relative;height:66px;margin-top:4px}
+.tl .row{position:absolute;left:96px;right:0;height:10px}
+.tl .lab{position:absolute;left:0;font-size:12px;color:#999}
+.tl button{position:absolute;height:10px;border:0;border-radius:2px;padding:0;cursor:pointer;min-width:6px}
+.tl .ph{position:absolute;top:0;bottom:0;width:2px;background:#fff;left:96px}
+.ovnote{grid-column:1/-1;font-size:13px;color:#999;margin:0}
+.gbtn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;font-weight:600;font-size:14px}
+.pt.click{cursor:pointer;border-radius:6px;outline:1px dashed var(--line);outline-offset:4px}
+@media(max-width:800px){.ovin{grid-template-columns:minmax(0,1fr)}.stage{height:auto;width:100%!important;aspect-ratio:var(--ar)}}
+
+.li{min-height:40px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;background:#0a66c2;color:#fff;text-decoration:none;font-weight:600;font-size:14px}
+.dark{background:#0d0d0d;color:#f2f2f2;--line:#2a2a2a;--mut:#a3a3a3;--bg:#0d0d0d;--ink:#f2f2f2;padding-bottom:36px}
+.dark .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding-block:48px 32px}
+.hero .kick{color:#ff7b6b;font-weight:600;margin:0 0 14px;font-size:15px}
+.dark h1{font-size:clamp(34px,4.6vw,56px)}
+.dark #lede{color:#c9c9c9;font-size:17px}
+.hcta{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:24px}
+.hcta a{color:#f2f2f2}
+.gbtn.inv{background:#f2f2f2;color:#0d0d0d;border-color:#f2f2f2}
+.mosaic{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.mosaic button{position:relative;padding:0;border:0;border-radius:6px;overflow:hidden;cursor:pointer;aspect-ratio:9/16;background:#1d1d1d}
+.mosaic img{width:100%;height:100%;object-fit:cover;display:block;opacity:.82;transition:opacity .2s}
+.mosaic button:hover img{opacity:1}
+.mosaic span{position:absolute;left:4px;bottom:4px;font:700 12px "Inter Tight";background:rgba(0,0,0,.7);color:#fff;padding:1px 5px;border-radius:4px}
+.mosaic span.w{background:#ff7b6b;color:#200}
+.dark .figs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.dark .figs b.a{color:#ff7b6b}
+.how,.take{padding-block:40px 8px}
+.how h2,.take h2{font-size:clamp(26px,3vw,34px);margin-bottom:18px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;counter-reset:s}
+.steps li{border-top:2px solid var(--ink);padding-top:12px}
+.steps b,.tk b{display:block;font-family:"Inter Tight";font-size:19px;margin-bottom:6px}
+.steps span,.tk span{color:var(--mut);font-size:15px}
+.tk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.tk div{background:var(--soft);border-radius:12px;padding:18px 20px}
+.nm,.sub{display:block}
+@media(max-width:900px){.dark .hero{grid-template-columns:minmax(0,1fr)}.steps,.tk{grid-template-columns:minmax(0,1fr)}.dark .figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.mosaic{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.mosaic button{flex:0 0 22%;scroll-snap-align:start}.li{font-size:13px;padding:0 12px}}
+
+/* The Ordinary-style restyle: white, black, clinical, square */
+:root{--acc:light-dark(#111111,#f2f2f2)}
+body{font-weight:400}
+h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:500;letter-spacing:-.015em}
+.logo{font-family:Inter;font-weight:600;font-size:16px}
+.dark{background:var(--bg);color:var(--ink);--line:light-dark(#e4e4e4,#2a2a2a);--mut:light-dark(#6b6b6b,#9a9a9a);--bg:light-dark(#ffffff,#0d0d0d);--ink:light-dark(#111111,#f2f2f2);border-bottom:1px solid var(--line);padding-bottom:48px}
+.dark .hero{padding-block:72px 48px}
+.dark h1{font-size:clamp(34px,4.4vw,54px);font-weight:500;line-height:1.08}
+.hero .kick{color:var(--mut);font-weight:400;font-size:14px}
+.dark #lede{color:var(--mut);font-size:17px}
+.hcta a{color:var(--ink)}
+.gbtn,.gbtn.inv{background:var(--ink);color:var(--bg);border-color:var(--ink);border-radius:0;font-weight:500}
+.brands button,.seg,select{border-radius:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.mosaic{gap:2px}
+.mosaic button{border-radius:0;background:var(--soft)}
+.mosaic img{opacity:1}
+.mosaic span{background:var(--bg);color:var(--ink);font:500 12px Inter;border-radius:0;left:0;bottom:0;padding:2px 6px}
+.figs b{font-family:Inter;font-weight:500}
+.dark .figs b.a,.figs b.a{color:var(--ink)}
+.steps li{border-top:1px solid var(--ink)}
+.steps b,.tk b{font-family:Inter;font-weight:600;font-size:17px}
+.tk div{background:none;border-radius:0;border-top:1px solid var(--ink);padding:14px 0 0}
+#list button{border-radius:0}
+#list button{grid-template-columns:56px minmax(0,1fr) auto}
+.th,.dh img{border-radius:0}
+.sc{font-family:Inter;font-weight:500;font-size:20px}
+.big b{font-family:Inter;font-weight:500}
+.ig b{font-family:Inter;font-weight:500}
+.why2 p{margin:0 0 12px;font-size:15px;color:var(--mut)}
+.why2 b{color:var(--ink);font-weight:600}
+.track,.track i{border-radius:0}
+.howto,.tr{border-radius:0}
+.ovtop button{border-radius:0}
+.stage{border-radius:0}
+.fbox{border-color:rgba(255,255,255,.85);border-radius:0}
+.ebox{border-color:rgba(255,255,255,.55);border-radius:0}
+.scan{background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent)}
+.meter{border-radius:0}
+.meter .mt{background:linear-gradient(90deg,#555,#999 50%,#f2f2f2);border-radius:0}
+.chip{border-radius:0}
+.chip b span{border-radius:0}
+.chip b span.natural{background:#f2f2f2;color:#111}
+.chip b span.polished{background:#5a5a5a;color:#f2f2f2}
+.tl button{border-radius:0}
+</style>
+</head>
+<body>
+<header>
+  <div class="band top">
+    <div class="logo">Ad Teardown <span>by Leyla Abugosh</span></div>
+  </div>
+</header>
+
+<div class="dark">
+<div class="band hero">
+  <div class="htxt">
+    <p class="kick">A marketing audit of The Ordinary's live video ads</p>
+    <h1 id="h1">Loading the audit…</h1>
+    <p id="lede"></p>
+    <div class="hcta"><button class="gbtn inv" id="topad">Watch the top ad with the genuineness overlay</button><a href="#ranked">See all 19 ranked</a></div>
+  </div>
+  <div class="mosaic" id="mosaic" aria-label="All 19 ads"></div>
+</div>
+<div class="band"><div class="figs" id="figs"></div></div>
+</div>
+
+<div class="band how">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><b>Pull every live ad</b><span>All 19 video ads The Ordinary was running in Canada, from Meta's public Ad Library.</span></li>
+    <li><b>Score each one</b><span>Every ad is scored on hook, message, genuineness, call to action and claims, each backed by a timestamp and evidence, then stress-tested by arguing the other side.</span></li>
+    <li><b>Check against real audiences</b><span>7 of the ads also ran as Instagram Reels, so their views and like rate test whether the scores hold up.</span></li>
+  </ol>
+</div>
+
+<div class="band take">
+  <h2>What the audit suggests</h2>
+  <div class="tk">
+    <div><b>Faces win</b><span>All five top-scoring ads put a real person on camera. The lowest-scoring ad is text over packshots.</span></div>
+    <div><b>Entertainment travels</b><span>"Is it real or cake?" scores low on product proof, yet earned 8.4 likes per 1K views across 1M views.</span></div>
+    <div><b>Lab coats don't land</b><span>The creator peel review reads as the most genuine. The lab-coat "ask a scientist" ad has the weakest like rate, 1.7 per 1K.</span></div>
+  </div>
+</div>
+
+<div class="band" style="padding-top:44px"><h2 style="font-size:clamp(26px,3vw,34px)">Every ad, ranked</h2><p class="note" style="font-size:15px">Pick any ad to see why it scored what it did, or watch it with the genuineness overlay.</p></div>
+<div class="band bar">
+  <label for="sort">Sort by</label>
+  <select id="sort">
+    <option value="score">Rank</option>
+    <option value="views">Instagram views</option>
+    <option value="rate">Likes per 1K views</option>
+    <option value="days">Days running</option>
+    <option value="genuine">Genuineness or proof</option>
+  </select>
+  <div class="seg" role="group" aria-label="Filter">
+    <button id="f-all" aria-pressed="true">All</button>
+    <button id="f-ig" aria-pressed="false">On Instagram</button>
+  </div>
+  <span class="count" id="count"></span>
+</div>
+
+<main class="band" id="ranked">
+  <ul id="list" aria-label="Ads ranked"></ul>
+  <article id="detail" aria-live="polite"></article>
+</main>
+
+<div class="band" style="padding-bottom:40px">
+  <section class="box">
+    <h3>Astra's score vs. what Instagram's audience did</h3>
+    <p class="note" style="margin:-4px 0 14px">The 7 ads that also ran as regular Reels on The Ordinary's Instagram. Views say how far it was pushed (three look boosted). Likes per 1K views says how much people liked what they saw.</p>
+    <div class="cmp" id="cmp"></div>
+  </section>
+</div>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Genuineness view">
+  <div class="ovin">
+    <div class="ovtop"><h2 id="ovt">Genuineness view</h2><button id="ovx">Close</button></div>
+    <div class="stage" id="stage"><video id="vid" controls playsinline preload="metadata"></video>
+      <div class="hud"><div class="scan"></div><div id="fbox" class="fbox" hidden></div><div id="e0" class="ebox" hidden></div><div id="e1" class="ebox" hidden></div><div class="sub2" id="sub2"></div>
+      <div class="meter"><div id="mlab">Reading delivery…</div><div class="mt"><i id="mneedle" style="left:50%"></i></div></div></div>
+    </div>
+    <div class="side" id="side"></div>
+    <div class="tl" id="tl"></div>
+    <p class="ovnote" id="ovnote"></p>
+  </div>
+</div>
+<footer class="band">
+  Every score is backed by a timestamp and the evidence from the ad. Genuineness is scored gently: even a low read earns some points, and delivery cues are notes only, never deductions. It's a signal, not a verdict. Days running is a stand-in for performance, since the Ad Library shows no spend or results. Instagram counts were read from public Reel pages on Dec 20, 2026. Ads shown for commentary and review, from the public Meta Ad Library; the ads belong to DECIEM. Independent analysis, not affiliated with DECIEM or The Ordinary.
+</footer>
+
+<script>
+{
+const BRANDS=[
+  {id:'the-ordinary',name:'The Ordinary',file:'the-ordinary.json'},
+  ];
+const NAMES={
+  '1065294799247533':'Scalp duo, creator to camera',
+  '1197896505900537':'Choose your free gift',
+  '1197896505900537_v2':'Quick gift teaser',
+  '1197896505900537_v3':'3 gift sets for dry skin',
+  '1198174089403818':'Last-minute gifting',
+  '1466483408235901':'Lab coat "ask a scientist"',
+  '1529287305729423':'Is it real or cake?',
+  '1680519223735676':'Free gift wrapping',
+  '1711702133956042':'One gift, four essentials',
+  '1815077999714074':"Retinol you don't have to fear",
+  '2159894888227987':'"I need some support" search',
+  '2159894888227987_v2':'Five bottles lit up',
+  '2159894888227987_v3':'Skin damage? Dryness? Redness?',
+  '2159894888227987_v4':'Your route into retinol',
+  '2367930037342437':'"Dear scientist" retinoid Q&A',
+  '2367930037342437_v2':'"How can I target" search',
+  '2367930037342437_v3':'Four gift sets',
+  '4661588454081980':'Creator $9 peel review',
+  '979306551571395':'"Can I judge you?" street interview'
+};
+const PARTS=[['hook','Hook',25],['message','Message',20],['proof','Genuineness',35],['cta','Call to action',10],['claims','Clean claims',10]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const n=parseFloat(v);return isNaN(n)?null:n};
+const fmtK=n=>n==null?'–':n>=1e6?(n/1e6).toFixed(n%1e6?1:0)+'M':n>=1e3?Math.round(n/1e3)+'K':String(n);
+const pts=(s,w,g)=>g?s/5*w:Math.max(0,(s-1)/4*w);
+const gen=a=>a.proof_type==='genuineness';
+const rawOf=a=>a.raw_score!=null?num(a.raw_score):PARTS.reduce((t,[k,,w])=>t+pts(num(a[k+'_score'])||1,w,k==='proof'&&gen(a)),0);
+let ads=[],sel=null,filter='all',sort='score',RANK={};
+const ord=n=>n+(n%100>=11&&n%100<=13?'th':['th','st','nd','rd'][n%10]||'th');
+try{const s=JSON.parse(localStorage.getItem('atm')||'{}');if(s.sort)sort=s.sort;if(s.filter==='ig')filter='ig'}catch(e){}
+$('sort').value=sort;
+
+if($('brands'))$('brands').innerHTML=BRANDS.map(b=>`<button id="b-${b.id}" ${b.file?'':'disabled title="Score a new brand to add it"'} aria-pressed="${b.id==='the-ordinary'}">${esc(b.name)}</button>`).join('');
+
+function save(){try{localStorage.setItem('atm',JSON.stringify({sort,filter}))}catch(e){}}
+function label(a){return NAMES[a.ad_name]||a.ad_name}
+function key(a){
+  if(sort==='views')return a.ig?num(a.ig.views):-1;
+  if(sort==='rate')return a.ig?num(a.ig.likes_per_1k_views):-1;
+  if(sort==='days')return num(a.days_running);
+  if(sort==='genuine')return num(a.proof_score);
+  if(sort==='raw')return rawOf(a);
+  return num(a.ad_score);
+}
+function shown(){
+  return ads.filter(a=>filter==='ig'?a.ig:true)
+    .sort((x,y)=>(key(y)-key(x))||(num(y.ad_score)-num(x.ad_score))||(rawOf(y)-rawOf(x)));
+}
+function renderList(){
+  const L=shown();
+  $('count').textContent=`${L.length} of ${ads.length} ads`;
+  $('list').innerHTML=L.map((a,i)=>{
+    const s=num(a.ad_score);
+    const sub=a.ig?`${fmtK(num(a.ig.views))} views · ${esc(a.ig.likes_per_1k_views)} likes per 1K`:`${esc(a.days_running)} days running · ads only`;
+    return `<li><button data-id="${esc(a.ad_name)}" aria-current="${sel===a.ad_name}">
+      <img class="th" src="thumbs/${esc(a.ad_name)}.jpg" alt="">
+      <span><span class="nm">${esc(label(a))}</span><span class="sub">${sub}</span></span>
+      <span class="sc">${ord(RANK[a.ad_name])}<small>of ${ads.length}</small></span>
+    </button></li>`}).join('');
+  if(!L.find(a=>a.ad_name===sel)&&L[0]){sel=L[0].ad_name;renderList();return}
+  renderDetail();
+}
+function cueRows(str){
+  return String(str||'').split(' | ').map(c=>{const m=c.match(/^\[(\w+) ([^\]]+?) (natural|scripted|neutral)\] (.*)$/);
+    return m?`<div class="cue"><b>${esc(m[1].replace('_',' & '))} · ${esc(m[3]==='scripted'?'polished':m[3])}</b><span>${esc(m[4])} <span class="note">${esc(m[2])}</span></span></div>`:''}).join('');
+}
+function renderDetail(){
+  const a=ads.find(x=>x.ad_name===sel);if(!a){$('detail').innerHTML='';return}
+  const s=num(a.ad_score),raw=rawOf(a);
+  const proofName=a.proof_type==='product_proof'?'Product proof':'Genuineness';
+  const flags=String(a.flagged_claims||'').split(' | ').filter(Boolean).map(f=>{const m=f.match(/^"(.+?)" @(\S+) \((.*)\)$/s);return m?`<li><q>${esc(m[1])}</q> <span class="note">${esc(m[2])}</span><br>${esc(m[3])}</li>`:`<li>${esc(f)}</li>`}).join('');
+  const unsure=(a.questions||[]).map(f=>`<li>${esc(f)}</li>`).join('');
+  const tr=String(a.transcript||'').split(' / ').join('\n');
+  $('detail').innerHTML=`
+  <div class="dh">
+    <img src="thumbs/${esc(a.ad_name)}.jpg" alt="Still from the ad">
+    <div>
+      <h2>${esc(label(a))}</h2>
+      <div class="meta">${esc(a.format)} · ${esc(a.length_s)}s · live since ${esc(a.start_date)} (${esc(a.days_running)} days)${num(a.group_size)>1?` · version ${esc(a.version)}, ranked ${esc(a.rank_in_group)} of ${esc(a.group_size)}`:''}</div>
+      <div class="big">
+        <div><b>${ord(RANK[a.ad_name])}</b><small>of ${ads.length} ads</small></div>
+        ${a.ig?`<div><b>${fmtK(num(a.ig.views))}</b><small>Instagram views</small></div><div><b>${esc(a.ig.likes_per_1k_views)}</b><small>Likes per 1K views</small></div>`:''}
+      </div>
+      <div class="links">${gen(a)?'<button class="gbtn" id="gopen">Watch with genuineness overlay</button>':'<button class="gbtn" id="gopen">Play the ad</button>'}<a href="${esc(a.library_link)}" target="_blank" rel="noopener">Watch in Ad Library</a>${a.ig?`<a href="${esc(a.ig.reel_url)}" target="_blank" rel="noopener">Open the Reel</a>`:''}</div>
+    </div>
+  </div>
+  <section class="box"><h3>Why it ranks here</h3><div class="why2">${why(a)}</div></section>
+  ${a.ig?`<section class="box"><h3>On Instagram</h3><div class="ig">
+    <div><b>${fmtK(num(a.ig.views))}</b><small>Views</small></div>
+    <div><b>${Number(a.ig.likes).toLocaleString()}</b><small>Likes</small></div>
+    <div><b>${esc(a.ig.likes_per_1k_views)}</b><small>Likes per 1K views</small></div>
+    <div><b>${esc(a.ig.comments)}</b><small>Comments</small></div>
+  </div><p class="note">Posted as a Reel on ${esc(a.ig.reel_posted)}. Organic counts, which can include boosted views.</p></section>`:''}
+  ${a.transcript?`<section class="box"><h3>What's said</h3><div class="tr">${esc(tr)}</div></section>`:''}
+  ${a.delivery_cues?`<section class="box"><details><summary>Delivery notes (eyes, hands, voice)</summary><div class="cues">${cueRows(a.delivery_cues)}</div></details></section>`:''}
+  ${unsure?`<section class="box"><details><summary>Open questions</summary><ul class="fl">${unsure}</ul></details></section>`:''}`;
+}
+function why(a){
+  const P=PARTS.filter(([k])=>k!=='claims').map(([k,n,w])=>({k,n:k==='proof'?(gen(a)?'Genuineness':'Product proof'):n,v:num(a[k+'_score'])||1,r:a[k+'_reason']}));
+  const hi=[...P].sort((x,y)=>y.v-x.v)[0],lo=[...P].sort((x,y)=>x.v-y.v)[0];
+  return `<p><b>What works: ${esc(hi.n.toLowerCase())}.</b> ${esc(hi.r)}</p>`+(lo.v<hi.v?`<p><b>What holds it back: ${esc(lo.n.toLowerCase())}.</b> ${esc(lo.r)}</p>`:'');
+}
+function renderTop(d){
+  [...ads].sort((x,y)=>(num(y.ad_score)-num(x.ad_score))||(rawOf(y)-rawOf(x))).forEach((a,i)=>RANK[a.ad_name]=i+1);
+  const ig=ads.filter(a=>a.ig).length;
+  const avg=ads.reduce((t,a)=>t+num(a.ad_score),0)/ads.length;
+  $('h1').textContent=`${d.brand}'s best ads put a real person on camera`;
+  $('lede').textContent=`I scored all ${ads.length} of ${d.brand}'s live video ads on hook, message, genuineness, call to action and claims, then checked the scores against real Instagram audiences.`;
+  $('mosaic').innerHTML=[...ads].sort((x,y)=>RANK[x.ad_name]-RANK[y.ad_name]).map(a=>`<button data-id="${esc(a.ad_name)}" title="${esc(label(a))}"><img src="thumbs/${esc(a.ad_name)}.jpg" alt="${esc(label(a))}"><span>${RANK[a.ad_name]}</span></button>`).join('');
+  const top=[...ads].sort((x,y)=>num(y.ad_score)-num(x.ad_score));const best=top.find(a=>gen(a));$('topad').dataset.id=best?best.ad_name:'';
+  $('figs').innerHTML=[[ads.length,'live video ads scored'],[Math.max(...ads.map(a=>num(a.days_running))),'days the longest-running ad has been live'],[top.slice(0,5).filter(a=>gen(a)).length+' of 5','top ads show a real person','a'],[ig,'cross-checked on Instagram']].map(([b,s,c])=>`<div><b class="${c||''}">${esc(b)}</b><small>${esc(s)}</small></div>`).join('');
+  const M=ads.filter(a=>a.ig).sort((x,y)=>num(y.ig.likes_per_1k_views)-num(x.ig.likes_per_1k_views));
+  const maxR=Math.max(...M.map(a=>num(a.ig.likes_per_1k_views)));
+  $('cmp').innerHTML=`<div class="cr h"><span></span><span>Rank in this review</span><span>Likes per 1K views</span></div>`+M.map(a=>`<div class="cr"><span>${esc(label(a))} <span class="note">${fmtK(num(a.ig.views))} views</span></span>
+    <div>${ord(RANK[a.ad_name])} of ${ads.length}</div>
+    <div style="display:flex;gap:8px;align-items:center"><div class="track" style="flex:1"><i class="lo" style="width:${num(a.ig.likes_per_1k_views)/maxR*100}%"></i></div><span>${esc(a.ig.likes_per_1k_views)}</span></div></div>`).join('');
+}
+function setFilter(f){filter=f;['all','ig'].forEach(k=>$('f-'+k).setAttribute('aria-pressed',k===f));save();renderList()}
+$('f-all').addEventListener('click',()=>setFilter('all'));
+$('f-ig').addEventListener('click',()=>setFilter('ig'));
+$('sort').addEventListener('change',e=>{sort=e.target.value;save();renderList()});
+$('list').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;sel=b.dataset.id;renderList();if(innerWidth<900)$('detail').scrollIntoView({behavior:'smooth'})});
+
+let OV=null,cur=null,raf=0;
+const CATS={eyes:'Eyes',head_hands:'Head and hands',voice:'Voice',lip_sync:'Lip sync',paltering:'Wording'};
+const tone=t=>t==='scripted'?'polished':t;
+const COL={natural:'#f2f2f2',polished:'#7a7a7a',neutral:'#3a3a3a'};
+function segs(tr){return String(tr||'').split(' / ').map(s=>{const m=s.match(/^\[(\d+):(\d+)(?:[-–](\d+):(\d+))?\]\s*(.*)$/);return m?{a:+m[1]*60+ +m[2],b:m[3]?+m[3]*60+ +m[4]+.4:+m[1]*60+ +m[2]+2,t:m[5]}:null}).filter(Boolean)}
+async function openOv(){
+  const a=ads.find(x=>x.ad_name===sel);if(!a)return;
+  if(!OV){try{OV=await (await fetch('overlay.json')).json()}catch(e){OV={}}}
+  const o=OV[a.ad_name]||{faces:[],cues:[],ar:9/16};
+  cur={a,o,subs:segs(a.transcript)};
+  const v=$('vid');v.src='videos/'+a.ad_name+'.mp4';
+  $('stage').style.setProperty('--ar',o.ar||9/16);$('stage').style.width=`calc(min(78vh,720px) * ${o.ar||9/16})`;
+  $('ovt').textContent=(gen(a)?'Genuineness view: ':'')+label(a);
+  const cats=[...new Set(o.cues.map(c=>c.cat))];
+  $('side').innerHTML=gen(a)?cats.map(c=>`<div class="chip" id="ch-${esc(c)}"><b>${esc(CATS[c]||c)} <span>waiting</span></b><p></p></div>`).join(''):`<div class="chip"><b>No genuineness read</b><p>No real person on screen, so this ad is scored on product proof instead.</p></div>`;
+  const dur=o.dur||num(a.length_s)||10;
+  $('tl').innerHTML=gen(a)?cats.map((c,i)=>`<div class="lab" style="top:${2+i*18}px">${esc(CATS[c]||c)}</div><div class="row" style="top:${6+i*18}px">${o.cues.map((q,j)=>q.cat!==c?'':`<button data-t="${q.a}" aria-label="${esc((CATS[c]||c)+' at '+q.a+'s: '+tone(q.to))}" style="left:${q.a/dur*100}%;width:${Math.max(.8,(q.b-q.a)/dur*100)}%;background:${COL[tone(q.to)]||'#777'}"></button>`).join('')}</div>`).join('')+'<div class="ph" id="ph"></div>':'';
+  $('tl').style.height=gen(a)?(cats.length*18+16)+'px':'0';
+  $('ovnote').textContent=gen(a)?'Face and eye boxes come from face tracking on the video. The notes come from a frame-by-frame review of the delivery. White leans natural, grey leans polished. Delivery notes are signals, not proof of honesty, and they no longer take points off.':'';
+  $('ov').classList.add('on');document.body.style.overflow='hidden';
+  try{await v.play()}catch(e){}
+  tick();
+}
+function closeOv(){$('ov').classList.remove('on');document.body.style.overflow='';const v=$('vid');v.pause();cancelAnimationFrame(raf)}
+function faceAt(F,t){
+  let i=F.findIndex(f=>f[0]>t);if(i===-1)i=F.length;
+  const p=F[i-1],n=F[i];
+  if(p&&n&&n[0]-p[0]<=0.6){const k=(t-p[0])/(n[0]-p[0]);return [0,1,2,3,4].map(j=>j===0?t:p[j]+(n[j]-p[j])*k).concat([k<.5?p[5]:n[5]])}
+  if(p&&t-p[0]<0.3)return p;if(n&&n[0]-t<0.3)return n;return null;
+}
+function place(el,x,y,w,hh){el.hidden=false;el.style.left=x*100+'%';el.style.top=y*100+'%';el.style.width=w*100+'%';el.style.height=hh*100+'%'}
+function tick(){
+  if(!cur)return;const v=$('vid'),t=v.currentTime,{a,o,subs}=cur;
+  const f=gen(a)?faceAt(o.faces,t):null;
+  if(f){place($('fbox'),f[1],f[2],f[3],f[4]);(f[5]||[]).slice(0,2).forEach((e,i)=>place($('e'+i),e[0],e[1],e[2],e[3]));for(let i=(f[5]||[]).length;i<2;i++)$('e'+i).hidden=true}
+  else{$('fbox').hidden=true;$('e0').hidden=true;$('e1').hidden=true}
+  const s=subs.find(x=>t>=x.a&&t<x.b);$('sub2').textContent=s?s.t:'';
+  if(gen(a)){
+    let sc=0,nn=0;
+    for(const q of o.cues){if(q.a<=t){nn++;sc+=q.to==='natural'?1:q.to==='scripted'?-1:0}}
+    const lean=nn>=3?sc/nn:0;$('mneedle').style.left=(50+lean*45)+'%';
+    $('mlab').textContent=nn<3?'Reading delivery…':lean>.25?'Delivery leaning natural':lean<-.25?'Delivery leaning polished':'Delivery mixed';
+    const live={};for(const q of o.cues)if(t>=q.a&&t<q.b+.5)live[q.cat]=q;
+    for(const c of Object.keys(CATS)){const el=document.getElementById('ch-'+c);if(!el)continue;const q=live[c];el.classList.toggle('live',!!q);if(q){const sp=el.querySelector('span');sp.textContent=tone(q.to);sp.className=tone(q.to);el.querySelector('p').textContent=q.obs}}
+    const dur=o.dur||v.duration||1,ph=$('ph');if(ph)ph.style.left=`calc(96px + (100% - 96px) * ${Math.min(1,t/dur)})`;
+  }
+  raf=requestAnimationFrame(tick);
+}
+$('detail').addEventListener('click',e=>{if(e.target.closest('#gopen,#gpart'))openOv()});
+$('detail').addEventListener('keydown',e=>{if(e.target.id==='gpart'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openOv()}});
+$('ovx').addEventListener('click',closeOv);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('ov').classList.contains('on'))closeOv()});
+$('tl').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b){$('vid').currentTime=+b.dataset.t;$('vid').play().catch(()=>{})}});
+
+$('mosaic').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;sel=b.dataset.id;setFilter('all');$('detail').scrollIntoView({behavior:'smooth'})});
+$('topad').addEventListener('click',()=>{if(!$('topad').dataset.id)return;sel=$('topad').dataset.id;setFilter('all');openOv()});
+fetch(BRANDS[0].file).then(r=>r.json()).then(d=>{ads=d.ads;renderTop(d);setFilter(filter)}).catch(()=>{$('h1').textContent='Could not load the audit data'});
+}
+</script>
+</body>
+</html>
