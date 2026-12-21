@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Ordinary Ad Teardown</title>
-<meta name="description" content="All 19 of The Ordinary&#x27;s live video ads, reviewed and ranked, then checked against real Instagram audiences. By Leyla Abugosh.">
+<meta name="description" content="19 of The Ordinary&#x27;s live Canadian video ads, reviewed and ranked, then checked against real Instagram audiences. By Leyla Abugosh.">
 <meta property="og:title" content="The Ordinary&#x27;s best ads put a real person on camera">
-<meta property="og:description" content="All 19 of The Ordinary&#x27;s live video ads, reviewed and ranked, then checked against real Instagram audiences. By Leyla Abugosh.">
-<meta property="og:image" content="https://leyla-abugosh.github.io/ad-teardown/thumb.png">
+<meta property="og:description" content="19 of The Ordinary&#x27;s live Canadian video ads, reviewed and ranked, then checked against real Instagram audiences. By Leyla Abugosh.">
+<meta property="og:image" content="https://abugoshdaniel-alt.github.io/ad-teardown/thumb.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:url" content="https://leyla-abugosh.github.io/ad-teardown/">
+<meta property="og:url" content="https://abugoshdaniel-alt.github.io/ad-teardown/">
 <meta property="og:type" content="article">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -216,6 +216,8 @@ h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:500;letter-spacing:-
 .chip b span.polished{background:#5a5a5a;color:#f2f2f2}
 .tl button{border-radius:0}
 .band.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.tnav{display:flex;gap:18px;font-size:14px}.tnav a{color:inherit;text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}.tnav a[aria-current=page]{border-bottom-color:currentColor}.tnav a:hover{border-bottom-color:currentColor}
+.ovtop{display:flex;align-items:center;gap:12px}.ovtop h2{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ovtop button{flex:0 0 auto;white-space:nowrap}.scan{display:none}
+@media(max-width:700px){.tw,table{font-size:14px}}
 
 .blogos{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin:0 0 22px}
 .blogos img{display:block;width:auto}
@@ -250,7 +252,7 @@ h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:500;letter-spacing:-
 <div class="band how">
   <h2>How it works</h2>
   <ol class="steps">
-    <li><b>Pull every live ad</b><span>All 19 video ads The Ordinary was running in Canada, from Meta&#x27;s public Ad Library.</span></li>
+    <li><b>Pull the live ads</b><span>19 video ads The Ordinary was running in Canada, from Meta&#x27;s public Ad Library.</span></li>
     <li><b>Score each one</b><span>Every ad is scored on hook, message, genuineness, call to action and claims, each backed by a timestamp and evidence, then stress-tested by arguing the other side.</span></li>
     <li><b>Check against real audiences</b><span>7 of the ads also ran as Instagram Reels, so their views and like rate test whether the scores hold up.</span></li>
   </ol>
@@ -261,7 +263,7 @@ h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:500;letter-spacing:-
   <div class="tk">
     <div><b>Faces win</b><span>All five top-scoring ads put a real person on camera. The lowest-scoring ad is text over packshots.</span></div>
     <div><b>Entertainment travels</b><span>&quot;Is it real or cake?&quot; scores low on product proof, yet earned 8.4 likes per 1K views across 1M views.</span></div>
-    <div><b>Lab coats don&#x27;t land</b><span>The creator peel review reads as the most genuine. The lab-coat &quot;ask a scientist&quot; ad has the weakest like rate, 1.7 per 1K.</span></div>
+    <div><b>Scores and likes don&#x27;t line up</b><span>The best like rate of the seven, 16 per 1K views, went to a product-only gift ad ranked 12th. The review measures how well an ad sells the product, not how much people enjoy it.</span></div>
   </div>
 </div>
 
@@ -308,13 +310,13 @@ h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:500;letter-spacing:-
   </div>
 </div>
 <footer class="band">
-  Every score is backed by a timestamp and the evidence from the ad. Genuineness is scored gently: even a low read earns some points, and delivery cues are notes only, never deductions. It&#x27;s a signal, not a verdict. Days running is a stand-in for performance, since the Ad Library shows no spend or results. Instagram counts were read from public Reel pages on Dec 20, 2026. Ads shown for commentary and review, from the public Meta Ad Library; the ads belong to DECIEM. Independent analysis, not affiliated with DECIEM or The Ordinary.
+  Every score is backed by a timestamp and the evidence from the ad. Genuineness counts for 35 of 100 points, so the scorecard leans toward ads with real people in them; ads with nobody on screen are scored on product proof instead. Genuineness is scored gently: even a low read earns some points, and delivery cues are notes only, never deductions. It&#x27;s a signal, not a verdict. Days running is a stand-in for performance, since the Ad Library shows no spend or results. Instagram counts were read from public Reel pages on Dec 20, 2026. Ads shown for commentary and review, from the public Meta Ad Library; the ads belong to DECIEM. Independent analysis, not affiliated with DECIEM or The Ordinary.
 </footer>
 
 <script>
 {
 const DATA="the-ordinary.json";
-const PAGE={};
+const PAGE={"lede": "I scored 19 of The Ordinary's live Canadian video ads on hook, message, genuineness, call to action and claims, then checked the scores against real Instagram audiences."};
 const BRANDS=[
   {id:'the-ordinary',name:'The Ordinary',file:'the-ordinary.json'},
   ];
@@ -399,7 +401,7 @@ function renderDetail(){
     <img src="thumbs/${esc(a.ad_name)}.jpg" alt="Still from the ad">
     <div>
       <h2>${esc(label(a))}</h2>
-      <div class="meta">${esc(a.format)} · ${esc(a.length_s)}s · live since ${esc(a.start_date)} (${esc(a.days_running)} days)${num(a.group_size)>1?` · version ${esc(a.version)}, ranked ${esc(a.rank_in_group)} of ${esc(a.group_size)}`:''}</div>
+      <div class="meta">${esc(String(a.format).replace(/-/g,' '))} · ${esc(Math.round(num(a.length_s)))}s · live since ${esc(new Date(a.start_date+'T12:00:00').toLocaleDateString('en-CA',{month:'short',day:'numeric',year:'numeric'}))} (${esc(a.days_running)} days)${num(a.group_size)>1?` · version ${esc(a.version)}, ranked ${esc(a.rank_in_group)} of ${esc(a.group_size)}`:''}</div>
       <div class="big">
         <div><b>${ord(RANK[a.ad_name])}</b><small>of ${ads.length} ads</small></div>
         ${a.ig?`<div><b>${fmtK(num(a.ig.views))}</b><small>Instagram views</small></div><div><b>${esc(a.ig.likes_per_1k_views)}</b><small>Likes per 1K views</small></div>`:''}
@@ -447,7 +449,7 @@ $('sort').addEventListener('change',e=>{sort=e.target.value;save();renderList()}
 $('list').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;sel=b.dataset.id;renderList();if(innerWidth<900)$('detail').scrollIntoView({behavior:'smooth'})});
 
 let OV=null,cur=null,raf=0;
-const CATS={eyes:'Eyes',head_hands:'Head and hands',voice:'Voice',lip_sync:'Lip sync',paltering:'Wording'};
+const CATS={eyes:'Eyes',head_hands:'Head and hands',voice:'Voice',lip_sync:'Lip sync'};
 const tone=t=>t==='scripted'?'polished':t;
 const COL={natural:'#f2f2f2',polished:'#7a7a7a',neutral:'#3a3a3a'};
 function segs(tr){return String(tr||'').split(' / ').map(s=>{const m=s.match(/^\[(\d+):(\d+)(?:[-–](\d+):(\d+))?\]\s*(.*)$/);return m?{a:+m[1]*60+ +m[2],b:m[3]?+m[3]*60+ +m[4]+.4:+m[1]*60+ +m[2]+2,t:m[5]}:null}).filter(Boolean)}
@@ -464,7 +466,7 @@ async function openOv(){
   const dur=o.dur||num(a.length_s)||10;
   $('tl').innerHTML=gen(a)?cats.map((c,i)=>`<div class="lab" style="top:${2+i*18}px">${esc(CATS[c]||c)}</div><div class="row" style="top:${6+i*18}px">${o.cues.map((q,j)=>q.cat!==c?'':`<button data-t="${q.a}" aria-label="${esc((CATS[c]||c)+' at '+q.a+'s: '+tone(q.to))}" style="left:${q.a/dur*100}%;width:${Math.max(.8,(q.b-q.a)/dur*100)}%;background:${COL[tone(q.to)]||'#777'}"></button>`).join('')}</div>`).join('')+'<div class="ph" id="ph"></div>':'';
   $('tl').style.height=gen(a)?(cats.length*18+16)+'px':'0';
-  $('ovnote').textContent=gen(a)?'Face and eye boxes come from face tracking on the video. The notes come from a frame-by-frame review of the delivery. White leans natural, grey leans polished. Delivery notes are signals, not proof of honesty, and they no longer take points off.':'';
+  $('ovnote').textContent=gen(a)?'Face and eye boxes come from face tracking on the video. The notes describe the delivery moment by moment. White leans natural, grey leans polished. Delivery notes are signals, not proof of honesty, and they no longer take points off.':'';
   $('ov').classList.add('on');document.body.style.overflow='hidden';
   try{await v.play()}catch(e){}
   tick();
