@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Ordinary Ad Teardown</title>
-<meta name="description" content="All 19 of The Ordinary's live video ads, reviewed and ranked, then checked against real Instagram audiences. By Leyla Abugosh.">
-<meta property="og:title" content="The Ordinary's best ads put a real person on camera">
-<meta property="og:description" content="All 19 of The Ordinary's live video ads, reviewed and ranked, then checked against real Instagram audiences. By Leyla Abugosh.">
+<meta name="description" content="All 19 of The Ordinary&#x27;s live video ads, reviewed and ranked, then checked against real Instagram audiences. By Leyla Abugosh.">
+<meta property="og:title" content="The Ordinary&#x27;s best ads put a real person on camera">
+<meta property="og:description" content="All 19 of The Ordinary&#x27;s live video ads, reviewed and ranked, then checked against real Instagram audiences. By Leyla Abugosh.">
 <meta property="og:image" content="https://abugoshdaniel-alt.github.io/ad-teardown/thumb.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://abugoshdaniel-alt.github.io/ad-teardown/">
@@ -215,19 +215,21 @@ h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:500;letter-spacing:-
 .chip b span.natural{background:#f2f2f2;color:#111}
 .chip b span.polished{background:#5a5a5a;color:#f2f2f2}
 .tl button{border-radius:0}
+.band.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.tnav{display:flex;gap:18px;font-size:14px}.tnav a{color:inherit;text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}.tnav a[aria-current=page]{border-bottom-color:currentColor}.tnav a:hover{border-bottom-color:currentColor}
 </style>
 </head>
 <body>
 <header>
   <div class="band top">
     <div class="logo">Ad Teardown <span>by Leyla Abugosh</span></div>
+    <nav class="tnav" aria-label="Teardowns"><a href="" aria-current=page>The Ordinary</a><a href="clinique/">Clinique</a><a href="mav-beauty/">MAV Beauty</a></nav>
   </div>
 </header>
 
 <div class="dark">
 <div class="band hero">
   <div class="htxt">
-    <p class="kick">A marketing audit of The Ordinary's live video ads</p>
+    <p class="kick">A marketing audit of The Ordinary&#x27;s live video ads</p>
     <h1 id="h1">Loading the audit…</h1>
     <p id="lede"></p>
     <div class="hcta"><button class="gbtn inv" id="topad">Watch the top ad with the genuineness overlay</button><a href="#ranked">See all 19 ranked</a></div>
@@ -240,7 +242,7 @@ h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:500;letter-spacing:-
 <div class="band how">
   <h2>How it works</h2>
   <ol class="steps">
-    <li><b>Pull every live ad</b><span>All 19 video ads The Ordinary was running in Canada, from Meta's public Ad Library.</span></li>
+    <li><b>Pull every live ad</b><span>All 19 video ads The Ordinary was running in Canada, from Meta&#x27;s public Ad Library.</span></li>
     <li><b>Score each one</b><span>Every ad is scored on hook, message, genuineness, call to action and claims, each backed by a timestamp and evidence, then stress-tested by arguing the other side.</span></li>
     <li><b>Check against real audiences</b><span>7 of the ads also ran as Instagram Reels, so their views and like rate test whether the scores hold up.</span></li>
   </ol>
@@ -250,8 +252,8 @@ h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:500;letter-spacing:-
   <h2>What the audit suggests</h2>
   <div class="tk">
     <div><b>Faces win</b><span>All five top-scoring ads put a real person on camera. The lowest-scoring ad is text over packshots.</span></div>
-    <div><b>Entertainment travels</b><span>"Is it real or cake?" scores low on product proof, yet earned 8.4 likes per 1K views across 1M views.</span></div>
-    <div><b>Lab coats don't land</b><span>The creator peel review reads as the most genuine. The lab-coat "ask a scientist" ad has the weakest like rate, 1.7 per 1K.</span></div>
+    <div><b>Entertainment travels</b><span>&quot;Is it real or cake?&quot; scores low on product proof, yet earned 8.4 likes per 1K views across 1M views.</span></div>
+    <div><b>Lab coats don&#x27;t land</b><span>The creator peel review reads as the most genuine. The lab-coat &quot;ask a scientist&quot; ad has the weakest like rate, 1.7 per 1K.</span></div>
   </div>
 </div>
 
@@ -260,12 +262,12 @@ h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:500;letter-spacing:-
   <label for="sort">Sort by</label>
   <select id="sort">
     <option value="score">Rank</option>
-    <option value="views">Instagram views</option>
-    <option value="rate">Likes per 1K views</option>
+    <option class="igonly" value="views">Instagram views</option>
+    <option class="igonly" value="rate">Likes per 1K views</option>
     <option value="days">Days running</option>
     <option value="genuine">Genuineness or proof</option>
   </select>
-  <div class="seg" role="group" aria-label="Filter">
+  <div class="seg igonly" role="group" aria-label="Filter">
     <button id="f-all" aria-pressed="true">All</button>
     <button id="f-ig" aria-pressed="false">On Instagram</button>
   </div>
@@ -277,9 +279,9 @@ h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:500;letter-spacing:-
   <article id="detail" aria-live="polite"></article>
 </main>
 
-<div class="band" style="padding-bottom:40px">
+<div class="band igonly" style="padding-bottom:40px">
   <section class="box">
-    <h3>Astra's score vs. what Instagram's audience did</h3>
+    <h3>Rank in this review vs. what Instagram's audience did</h3>
     <p class="note" style="margin:-4px 0 14px">The 7 ads that also ran as regular Reels on The Ordinary's Instagram. Views say how far it was pushed (three look boosted). Likes per 1K views says how much people liked what they saw.</p>
     <div class="cmp" id="cmp"></div>
   </section>
@@ -298,11 +300,13 @@ h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:500;letter-spacing:-
   </div>
 </div>
 <footer class="band">
-  Every score is backed by a timestamp and the evidence from the ad. Genuineness is scored gently: even a low read earns some points, and delivery cues are notes only, never deductions. It's a signal, not a verdict. Days running is a stand-in for performance, since the Ad Library shows no spend or results. Instagram counts were read from public Reel pages on Dec 20, 2026. Ads shown for commentary and review, from the public Meta Ad Library; the ads belong to DECIEM. Independent analysis, not affiliated with DECIEM or The Ordinary.
+  Every score is backed by a timestamp and the evidence from the ad. Genuineness is scored gently: even a low read earns some points, and delivery cues are notes only, never deductions. It&#x27;s a signal, not a verdict. Days running is a stand-in for performance, since the Ad Library shows no spend or results. Instagram counts were read from public Reel pages on Dec 20, 2026. Ads shown for commentary and review, from the public Meta Ad Library; the ads belong to DECIEM. Independent analysis, not affiliated with DECIEM or The Ordinary.
 </footer>
 
 <script>
 {
+const DATA="the-ordinary.json";
+const PAGE={};
 const BRANDS=[
   {id:'the-ordinary',name:'The Ordinary',file:'the-ordinary.json'},
   ];
@@ -343,8 +347,9 @@ $('sort').value=sort;
 if($('brands'))$('brands').innerHTML=BRANDS.map(b=>`<button id="b-${b.id}" ${b.file?'':'disabled title="Score a new brand to add it"'} aria-pressed="${b.id==='the-ordinary'}">${esc(b.name)}</button>`).join('');
 
 function save(){try{localStorage.setItem('atm',JSON.stringify({sort,filter}))}catch(e){}}
-function label(a){return NAMES[a.ad_name]||a.ad_name}
+function label(a){return NAMES[a.ad_name]||a.name||a.ad_name}
 function key(a){
+  if((sort==='views'||sort==='rate')&&!ads.some(a=>a.ig))return num(a.ad_score);
   if(sort==='views')return a.ig?num(a.ig.views):-1;
   if(sort==='rate')return a.ig?num(a.ig.likes_per_1k_views):-1;
   if(sort==='days')return num(a.days_running);
@@ -414,20 +419,22 @@ function renderTop(d){
   [...ads].sort((x,y)=>(num(y.ad_score)-num(x.ad_score))||(rawOf(y)-rawOf(x))).forEach((a,i)=>RANK[a.ad_name]=i+1);
   const ig=ads.filter(a=>a.ig).length;
   const avg=ads.reduce((t,a)=>t+num(a.ad_score),0)/ads.length;
-  $('h1').textContent=`${d.brand}'s best ads put a real person on camera`;
-  $('lede').textContent=`I scored all ${ads.length} of ${d.brand}'s live video ads on hook, message, genuineness, call to action and claims, then checked the scores against real Instagram audiences.`;
+  $('h1').textContent=PAGE.h1||`${d.brand}'s best ads put a real person on camera`;
+  $('lede').textContent=PAGE.lede||`I scored all ${ads.length} of ${d.brand}'s live video ads on hook, message, genuineness, call to action and claims, then checked the scores against real Instagram audiences.`;
   $('mosaic').innerHTML=[...ads].sort((x,y)=>RANK[x.ad_name]-RANK[y.ad_name]).map(a=>`<button data-id="${esc(a.ad_name)}" title="${esc(label(a))}"><img src="thumbs/${esc(a.ad_name)}.jpg" alt="${esc(label(a))}"><span>${RANK[a.ad_name]}</span></button>`).join('');
   const top=[...ads].sort((x,y)=>num(y.ad_score)-num(x.ad_score));const best=top.find(a=>gen(a));$('topad').dataset.id=best?best.ad_name:'';
-  $('figs').innerHTML=[[ads.length,'live video ads scored'],[Math.max(...ads.map(a=>num(a.days_running))),'days the longest-running ad has been live'],[top.slice(0,5).filter(a=>gen(a)).length+' of 5','top ads show a real person','a'],[ig,'cross-checked on Instagram']].map(([b,s,c])=>`<div><b class="${c||''}">${esc(b)}</b><small>${esc(s)}</small></div>`).join('');
+  $('figs').innerHTML=[[ads.length,'live video ads scored'],[Math.max(...ads.map(a=>num(a.days_running))),'days the longest-running ad has been live'],[top.slice(0,5).filter(a=>gen(a)).length+' of 5','top ads show a real person','a'],(ig?[ig,'cross-checked on Instagram']:PAGE.fig4)].map(([b,s,c])=>`<div><b class="${c||''}">${esc(b)}</b><small>${esc(s)}</small></div>`).join('');
+  if(!ig){document.querySelectorAll('.igonly').forEach(e=>e.remove());return}
   const M=ads.filter(a=>a.ig).sort((x,y)=>num(y.ig.likes_per_1k_views)-num(x.ig.likes_per_1k_views));
   const maxR=Math.max(...M.map(a=>num(a.ig.likes_per_1k_views)));
   $('cmp').innerHTML=`<div class="cr h"><span></span><span>Rank in this review</span><span>Likes per 1K views</span></div>`+M.map(a=>`<div class="cr"><span>${esc(label(a))} <span class="note">${fmtK(num(a.ig.views))} views</span></span>
     <div>${ord(RANK[a.ad_name])} of ${ads.length}</div>
     <div style="display:flex;gap:8px;align-items:center"><div class="track" style="flex:1"><i class="lo" style="width:${num(a.ig.likes_per_1k_views)/maxR*100}%"></i></div><span>${esc(a.ig.likes_per_1k_views)}</span></div></div>`).join('');
 }
-function setFilter(f){filter=f;['all','ig'].forEach(k=>$('f-'+k).setAttribute('aria-pressed',k===f));save();renderList()}
+function setFilter(f){filter=$('f-ig')?f:'all';['all','ig'].forEach(k=>$('f-'+k)&&$('f-'+k).setAttribute('aria-pressed',k===filter));save();renderList()}
 $('f-all').addEventListener('click',()=>setFilter('all'));
 $('f-ig').addEventListener('click',()=>setFilter('ig'));
+const _sf=setFilter;
 $('sort').addEventListener('change',e=>{sort=e.target.value;save();renderList()});
 $('list').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;sel=b.dataset.id;renderList();if(innerWidth<900)$('detail').scrollIntoView({behavior:'smooth'})});
 
@@ -487,7 +494,7 @@ $('tl').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');
 
 $('mosaic').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;sel=b.dataset.id;setFilter('all');$('detail').scrollIntoView({behavior:'smooth'})});
 $('topad').addEventListener('click',()=>{if(!$('topad').dataset.id)return;sel=$('topad').dataset.id;setFilter('all');openOv()});
-fetch(BRANDS[0].file).then(r=>r.json()).then(d=>{ads=d.ads;renderTop(d);setFilter(filter)}).catch(()=>{$('h1').textContent='Could not load the audit data'});
+fetch(DATA).then(r=>r.json()).then(d=>{ads=d.ads;renderTop(d);setFilter(filter)}).catch(()=>{$('h1').textContent='Could not load the audit data'});
 }
 </script>
 </body>
