@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Beauty Ad Teardown: three brands compared</title>
 <meta name="description" content="65 live video ads from The Ordinary, Clinique and MAV Beauty, compared on Instagram views, likes per 1K views and one shared scorecard. By Leyla Abugosh.">
-<meta property="og:title" content="The harder an ad is pushed on Instagram, the less people like it per view">
+<meta property="og:title" content="The ads that work put a creator on camera and keep them there">
 <meta property="og:description" content="65 live video ads from The Ordinary, Clinique and MAV Beauty, compared. By Leyla Abugosh.">
 <meta property="og:image" content="https://abugoshdaniel-alt.github.io/ad-teardown/compare/thumb.png">
 <meta property="og:url" content="https://abugoshdaniel-alt.github.io/ad-teardown/compare/">
@@ -82,12 +82,19 @@ footer{color:var(--mut);font-size:13px;padding-block:48px 40px;max-width:1180px}
     <a href="../mav-beauty/" title="MAV Beauty teardown"><img src="../logos/renpure.svg" alt="Renpure" style="height:26px"></a>
   </div>
   <p class="kick">Three teardowns compared: 65 live video ads, 15 checked against Instagram</p>
-  <h1>The harder an ad is pushed on Instagram, the less people like it per view</h1>
-  <p class="lede">I scored 65 live Canadian video ads from The Ordinary, Clinique and MAV Beauty, then checked which ones also ran as Instagram Reels. 15 did. Their views and likes per 1,000 views show what real audiences did, next to what the scorecard said.</p>
+  <h1>The ads that work put a creator on camera and keep them there</h1>
+  <p class="lede">I scored 65 live Canadian video ads from The Ordinary, Clinique and MAV Beauty on one scorecard, then checked which ones also ran as Instagram Reels. Ads where a real person talks to camera or uses the product score highest and travel furthest. The catch is in the likes per 1,000 views.</p>
   <div class="figs" id="figs"></div>
 </div>
 
 <main class="band">
+<section>
+  <h2>What each brand is making, and how it scores</h2>
+  <p class="sub">Number of live ads by content type, with the typical (median) score for that type across all three brands.</p>
+  <div class="tw"><table id="mix"></table></div>
+  <div class="call" id="mixcall"></div>
+</section>
+
 <section>
   <h2>Views and likes per 1K, brand by brand</h2>
   <p class="sub">Views say how far a Reel was pushed. Likes per 1,000 views say how much people liked what they saw. The three brands use Instagram in three different ways.</p>
@@ -114,13 +121,6 @@ footer{color:var(--mut);font-size:13px;padding-block:48px 40px;max-width:1180px}
   <h2>The three brands on the scorecard</h2>
   <p class="sub">Same scorecard for every ad: hook 25, message 20, genuineness or product proof 35, call to action 10, clean claims 10. Because genuineness carries the most weight, the scorecard leans toward ads with real people in them.</p>
   <div class="tw"><table id="side"></table></div>
-</section>
-
-<section>
-  <h2>What each brand is making, and how it scores</h2>
-  <p class="sub">Number of live ads by content type, with the typical (median) score for that type across all three brands.</p>
-  <div class="tw"><table id="mix"></table></div>
-  <div class="call" id="mixcall"></div>
 </section>
 
 <section>
@@ -175,10 +175,10 @@ const fK=n=>n>=1e6?(n/1e6).toFixed(n%1e6?1:0)+"M":n>=1e3?Math.round(n/1e3)+"K":S
 const RK={};BR.forEach(b=>[...by(b)].sort((x,y)=>y.s-x.s).forEach((a,i)=>RK[a.b+a.n]=i+1));
 const ordn=n=>n+(["th","st","nd","rd"][(n%100>10&&n%100<14)?0:n%10]||"th");
 $("figs").innerHTML=[
- [IG.length+" of "+ADS.length,"ads also ran as Instagram Reels: The Ordinary "+ig("The Ordinary").length+", MAV Beauty "+ig("MAV Beauty").length+", Clinique 0"],
- [fK(med(ig("The Ordinary").map(a=>a.v)))+" vs "+fK(med(ig("MAV Beauty").map(a=>a.v))),"typical Reel views: The Ordinary vs MAV Beauty"],
- [med(igr("The Ordinary").map(a=>a.r)).toFixed(1)+" vs "+med(igr("MAV Beauty").map(a=>a.r)).toFixed(1),"typical likes per 1K views: The Ordinary vs MAV Beauty"],
- ["None","clear link between an ad's review score and its likes per 1K"]
+ [r1(med(persT.map(a=>a.s)))+" vs "+r1(med(textP.map(a=>a.s))),"typical score: a person talking or demoing vs text over product"],
+ [fK(med(ig("MAV Beauty").map(a=>a.v)))+" vs "+fK(med(ig("The Ordinary").map(a=>a.v))),"typical Reel views: MAV Beauty's creator ads vs The Ordinary's own posts"],
+ [med(igr("MAV Beauty").map(a=>a.r)).toFixed(1)+" vs "+med(igr("The Ordinary").map(a=>a.r)).toFixed(1),"the catch: likes per 1K views, MAV Beauty vs The Ordinary"],
+ [IG.length+" of "+ADS.length,"ads also ran as Instagram Reels: The Ordinary "+ig("The Ordinary").length+", MAV Beauty "+ig("MAV Beauty").length+", Clinique 0"]
 ].map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
 
 // instagram: brand table
@@ -187,7 +187,7 @@ BR.map(b=>{const g=ig(b),gr=igr(b),where={"The Ordinary":"The brand's own accoun
  if(!g.length)return `<tr><td><a href="${URL[b]}">${b}</a></td><td class="n">0 of ${by(b).length}</td><td class="hm">${where}</td><td>–</td><td>–</td><td class="n hm">–</td><td class="n hm">–</td></tr>`;
  const mv=med(g.map(a=>a.v)),mr=med(gr.map(a=>a.r));
  return `<tr><td><a href="${URL[b]}">${b}</a></td><td class="n">${g.length} of ${by(b).length}</td><td class="hm">${where}</td><td><div class="bcell"><i style="width:${Math.max(2,mv/1.6e6*120)}px"></i><em>${fK(mv)}</em></div></td><td><div class="bcell"><i style="width:${mr/6.2*120}px"></i><em>${mr.toFixed(1)}</em></div></td><td class="n hm">${fK(Math.max(...g.map(a=>a.v)))}</td><td class="n hm">${Math.max(...gr.map(a=>a.r)).toFixed(1)}</td></tr>`}).join("")+`</tbody>`;
-$("igbcall").innerHTML=`<b>Reach and response pull in opposite directions.</b> MAV Beauty's creator Reels typically reach ${fK(med(ig("MAV Beauty").map(a=>a.v)))} views, about twelve times The Ordinary's ${fK(med(ig("The Ordinary").map(a=>a.v)))}, but earn about a third of the likes per 1K. Those creator Reels were also run as partnership ads, so most of their views are paid plays. Clinique gives no read at all: none of its 21 ads appear among its last 75 Reels.`;
+$("igbcall").innerHTML=`<b>Creators bring the reach, but not the like rate.</b> MAV Beauty's creator Reels typically reach ${fK(med(ig("MAV Beauty").map(a=>a.v)))} views, about twelve times The Ordinary's ${fK(med(ig("The Ordinary").map(a=>a.v)))}, but earn about a third of the likes per 1K. Those creator Reels were also run as partnership ads, so most of their views are paid plays. Clinique gives no read at all: none of its 21 ads appear among its last 75 Reels.`;
 
 // instagram: scatter views vs like rate
 {const W=760,H=340,P={l:44,r:24,t:16,b:40},lx=v=>P.l+(Math.log10(v)-Math.log10(5e3))/(Math.log10(5e6)-Math.log10(5e3))*(W-P.l-P.r),ly=r=>H-P.b-(r/22)*(H-P.t-P.b);
