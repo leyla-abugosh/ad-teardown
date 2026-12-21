@@ -7,9 +7,9 @@
 <meta name="description" content="All 25 of Marc Anthony and Renpure&#x27;s live Canadian video ads, reviewed and ranked. By Leyla Abugosh.">
 <meta property="og:title" content="MAV Beauty&#x27;s ads run on creators, and it shows">
 <meta property="og:description" content="All 25 of Marc Anthony and Renpure&#x27;s live Canadian video ads, reviewed and ranked. By Leyla Abugosh.">
-<meta property="og:image" content="https://abugoshdaniel-alt.github.io/ad-teardown/mav-beauty/thumb.png">
+<meta property="og:image" content="https://leyla-abugosh.github.io/ad-teardown/mav-beauty/thumb.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:url" content="https://abugoshdaniel-alt.github.io/ad-teardown/mav-beauty/">
+<meta property="og:url" content="https://leyla-abugosh.github.io/ad-teardown/mav-beauty/">
 <meta property="og:type" content="article">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -216,19 +216,41 @@ h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:500;letter-spacing:-
 .chip b span.polished{background:#5a5a5a;color:#f2f2f2}
 .tl button{border-radius:0}
 .band.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.tnav{display:flex;gap:18px;font-size:14px}.tnav a{color:inherit;text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}.tnav a[aria-current=page]{border-bottom-color:currentColor}.tnav a:hover{border-bottom-color:currentColor}
+
+.blogos{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin:0 0 22px}
+.blogos img{display:block;width:auto}
+.blogos .x{color:var(--mut);font-size:14px}
+@media (prefers-color-scheme:dark){.blogos{background:#fff;padding:10px 14px;width:max-content;max-width:100%}.blogos .x{color:#555}}
+:root[data-theme=light] .blogos{background:none;padding:0}
+
+/* MAV Beauty theme: Marc Anthony ink, Renpure green and cream */
+:root{--ink:light-dark(#101820,#f2f1ed)}
+.dark{background:light-dark(#f2f1ed,#121815);--bg:light-dark(#f2f1ed,#121815);--line:light-dark(#d9d6cc,#26302b);--soft:light-dark(#e8e6df,#1a221e)}
+.hero .kick{text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:600;color:#006747}
+@media (prefers-color-scheme:dark){.hero .kick{color:#5fbf98}}
+h1,h2,h3{font-weight:600;letter-spacing:-.02em}
+.gbtn,.gbtn.inv{background:#006747;color:#fff;border-color:#006747}
+.steps li,.tk div{border-top:3px solid #006747}
+.mosaic span{background:#101820;color:#f2f1ed}
+.dark .figs b,.figs b,.dark .figs b.a,.figs b.a{color:#006747}
+@media (prefers-color-scheme:dark){.dark .figs b,.figs b,.dark .figs b.a,.figs b.a{color:#5fbf98}}
+.tnav a[aria-current=page]{border-bottom:2px solid #006747}
+#list button[aria-current=true],#list button[aria-pressed=true]{box-shadow:inset 4px 0 0 #006747}
+
 </style>
 </head>
 <body>
 <header>
   <div class="band top">
     <div class="logo">Ad Teardown <span>by Leyla Abugosh</span></div>
-    <nav class="tnav" aria-label="Teardowns"><a href="../">The Ordinary</a><a href="../clinique/">Clinique</a><a href="../mav-beauty/" aria-current=page>MAV Beauty</a></nav>
+    <nav class="tnav" aria-label="Teardowns"><a href="../">The Ordinary</a><a href="../clinique/">Clinique</a><a href="../mav-beauty/" aria-current=page>MAV Beauty</a><a href="../compare/">Compare all three</a></nav>
   </div>
 </header>
 
 <div class="dark">
 <div class="band hero">
   <div class="htxt">
+    <div class="blogos"><img src="../logos/marc.svg" alt="Marc Anthony" style="height:24px"><span class="x">+</span><img src="../logos/renpure.svg" alt="Renpure" style="height:34px"></div>
     <p class="kick">A marketing audit of MAV Beauty&#x27;s live video ads (Marc Anthony and Renpure)</p>
     <h1 id="h1">Loading the audit…</h1>
     <p id="lede"></p>

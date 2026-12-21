@@ -7,9 +7,9 @@
 <meta name="description" content="All 21 of Clinique&#x27;s live Canadian video ads, reviewed and ranked. By Leyla Abugosh.">
 <meta property="og:title" content="Clinique is running 13 versions of one Moisture Surge ad">
 <meta property="og:description" content="All 21 of Clinique&#x27;s live Canadian video ads, reviewed and ranked. By Leyla Abugosh.">
-<meta property="og:image" content="https://abugoshdaniel-alt.github.io/ad-teardown/clinique/thumb.png">
+<meta property="og:image" content="https://leyla-abugosh.github.io/ad-teardown/clinique/thumb.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:url" content="https://abugoshdaniel-alt.github.io/ad-teardown/clinique/">
+<meta property="og:url" content="https://leyla-abugosh.github.io/ad-teardown/clinique/">
 <meta property="og:type" content="article">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -216,19 +216,39 @@ h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:500;letter-spacing:-
 .chip b span.polished{background:#5a5a5a;color:#f2f2f2}
 .tl button{border-radius:0}
 .band.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.tnav{display:flex;gap:18px;font-size:14px}.tnav a{color:inherit;text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}.tnav a[aria-current=page]{border-bottom-color:currentColor}.tnav a:hover{border-bottom-color:currentColor}
+
+.blogos{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin:0 0 22px}
+.blogos img{display:block;width:auto}
+.blogos .x{color:var(--mut);font-size:14px}
+@media (prefers-color-scheme:dark){.blogos{background:#fff;padding:10px 14px;width:max-content;max-width:100%}.blogos .x{color:#555}}
+:root[data-theme=light] .blogos{background:none;padding:0}
+
+/* Clinique theme: their mint green, white, black, Helvetica */
+body,h1,h2,h3,.logo,.figs b,.sc,.big b,.steps b,.tk b{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+h1,h2,h3{font-weight:400;letter-spacing:-.01em}
+.dark{background:light-dark(#addcb8,#17291d);--bg:light-dark(#addcb8,#17291d);--line:light-dark(#86c095,#2d4a37);--mut:light-dark(#24402d,#a9cdb2);--soft:light-dark(#c8e8cf,#203528)}
+.dark h1{font-weight:400}
+.mosaic span{background:#fff;color:#111}
+.gbtn,.gbtn.inv{background:#111;color:#fff;border-color:#111}
+@media (prefers-color-scheme:dark){.gbtn,.gbtn.inv{background:#addcb8;color:#111;border-color:#addcb8}}
+.steps li,.tk div{border-top:3px solid #addcb8}
+#list button[aria-current=true],#list button[aria-pressed=true]{box-shadow:inset 4px 0 0 #6fbf83}
+.tnav a[aria-current=page]{border-bottom:2px solid #6fbf83}
+
 </style>
 </head>
 <body>
 <header>
   <div class="band top">
     <div class="logo">Ad Teardown <span>by Leyla Abugosh</span></div>
-    <nav class="tnav" aria-label="Teardowns"><a href="../">The Ordinary</a><a href="../clinique/" aria-current=page>Clinique</a><a href="../mav-beauty/">MAV Beauty</a></nav>
+    <nav class="tnav" aria-label="Teardowns"><a href="../">The Ordinary</a><a href="../clinique/" aria-current=page>Clinique</a><a href="../mav-beauty/">MAV Beauty</a><a href="../compare/">Compare all three</a></nav>
   </div>
 </header>
 
 <div class="dark">
 <div class="band hero">
   <div class="htxt">
+    <div class="blogos"><img src="../logos/clinique.svg" alt="Clinique" style="height:30px"></div>
     <p class="kick">A marketing audit of Clinique&#x27;s live video ads</p>
     <h1 id="h1">Loading the audit…</h1>
     <p id="lede"></p>
