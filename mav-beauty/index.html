@@ -120,7 +120,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding-
 @keyframes scan{from{top:0}to{top:100%}}
 @media(prefers-reduced-motion:reduce){.scan{display:none}.fbox,.ebox{transition:none}}
 .sub2{position:absolute;left:8px;right:8px;bottom:56px;text-align:center;font:600 15px/1.3 Inter;text-shadow:0 1px 3px #000}
-.meter{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(0,0,0,.6);border-radius:8px;padding:6px 10px;font-size:12px}
+.nomtr .meter{display:none}.meter{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(0,0,0,.6);border-radius:8px;padding:6px 10px;font-size:12px}
 .meter .mt{height:6px;border-radius:3px;background:linear-gradient(90deg,#ff7b6b,#888 50%,#7be0b0);position:relative;margin-top:4px}
 .meter .mt i{position:absolute;top:-4px;width:4px;height:14px;background:#fff;border-radius:2px;transition:left .3s;transform:translateX(-2px)}
 .side{display:flex;flex-direction:column;gap:10px;min-width:0}
@@ -256,7 +256,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.02em}
     <p class="kick">A marketing audit of MAV Beauty&#x27;s live video ads (Marc Anthony and Renpure)</p>
     <h1 id="h1">Loading the audit…</h1>
     <p id="lede"></p>
-    <div class="hcta"><button class="gbtn inv" id="topad">Watch the top ad with the genuineness overlay</button><a href="#ranked">See all 25 ranked</a></div>
+    <div class="hcta"><button class="gbtn inv" id="topad">Watch the top ad</button><a href="#ranked">See all 25 ranked</a></div>
   </div>
   <div class="mosaic" id="mosaic" aria-label="All 25 ads"></div>
 </div>
@@ -281,7 +281,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.02em}
   </div>
 </div>
 
-<div class="band" style="padding-top:44px"><h2 style="font-size:clamp(26px,3vw,34px)">Every ad, ranked</h2><p class="note" style="font-size:15px">Pick any ad to see why it scored what it did, or watch it with the genuineness overlay.</p></div>
+<div class="band" style="padding-top:44px"><h2 style="font-size:clamp(26px,3vw,34px)">Every ad, ranked</h2><p class="note" style="font-size:15px">Pick any ad to see why it scored what it did, or play it.</p></div>
 <div class="band bar">
   <label for="sort">Sort by</label>
   <select id="sort">
@@ -330,7 +330,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.02em}
 <script>
 {
 const DATA="data.json";
-const PAGE={"h1": "MAV Beauty's ads run on creators, and it shows", "lede": "I scored 25 of Marc Anthony and Renpure's live Canadian video ads on hook, message, genuineness, call to action and claims. Real people trying the product on camera win almost every time.", "fig4": ["24 of 25", "ads show a real person"]};
+const PAGE={"h1": "MAV Beauty's ads run on creators, and it shows", "lede": "I scored 25 of Marc Anthony and Renpure's live Canadian video ads on hook, message, genuineness, call to action and claims. Real people trying the product on camera win almost every time.", "fig4": ["24 of 25", "ads show a real person"], "noOverlay": true};
 const BRANDS=[
   {id:'the-ordinary',name:'The Ordinary',file:'the-ordinary.json'},
   ];
@@ -400,7 +400,7 @@ function renderDetail(){
         <div><b>${ord(RANK[a.ad_name])}</b><small>of ${ads.length} ads</small></div>
         ${a.ig?`<div><b>${fmtK(num(a.ig.views))}</b><small>Instagram views</small></div><div><b>${esc(a.ig.likes_per_1k_views)}</b><small>Likes per 1K views</small></div>`:''}
       </div>
-      <div class="links">${gen(a)?'<button class="gbtn" id="gopen">Watch with genuineness overlay</button>':'<button class="gbtn" id="gopen">Play the ad</button>'}<a href="${esc(a.library_link)}" target="_blank" rel="noopener">Watch in Ad Library</a>${a.ig?`<a href="${esc(a.ig.reel_url)}" target="_blank" rel="noopener">Open the Reel</a>`:''}</div>
+      <div class="links">${ovgen(a)?'<button class="gbtn" id="gopen">Watch with genuineness overlay</button>':'<button class="gbtn" id="gopen">Play the ad</button>'}<a href="${esc(a.library_link)}" target="_blank" rel="noopener">Watch in Ad Library</a>${a.ig?`<a href="${esc(a.ig.reel_url)}" target="_blank" rel="noopener">Open the Reel</a>`:''}</div>
     </div>
   </div>
   <section class="box"><h3>Why it ranks here</h3><div class="why2">${why(a)}</div></section>
@@ -411,7 +411,7 @@ function renderDetail(){
     <div><b>${esc(a.ig.comments)}</b><small>Comments</small></div>
   </div><p class="note">Posted as a Reel on ${esc(a.ig.reel_posted)}. Organic counts, which can include boosted views.</p></section>`:''}
   ${a.transcript?`<section class="box"><h3>What's said</h3><div class="tr">${esc(tr)}</div></section>`:''}
-  ${a.delivery_cues?`<section class="box"><details><summary>Delivery notes (eyes, hands, voice)</summary><div class="cues">${cueRows(a.delivery_cues)}</div></details></section>`:''}
+  ${a.delivery_cues&&!NOOV?`<section class="box"><details><summary>Delivery notes (eyes, hands, voice)</summary><div class="cues">${cueRows(a.delivery_cues)}</div></details></section>`:''}
   ${unsure?`<section class="box"><details><summary>Open questions</summary><ul class="fl">${unsure}</ul></details></section>`:''}`;
 }
 function why(a){
@@ -447,21 +447,22 @@ const CATS={eyes:'Eyes',head_hands:'Head and hands',voice:'Voice',lip_sync:'Lip 
 const tone=t=>t==='scripted'?'polished':t;
 const COL={natural:'#f2f2f2',polished:'#7a7a7a',neutral:'#3a3a3a'};
 function segs(tr){return String(tr||'').split(' / ').map(s=>{const m=s.match(/^\[(\d+):(\d+)(?:[-–](\d+):(\d+))?\]\s*(.*)$/);return m?{a:+m[1]*60+ +m[2],b:m[3]?+m[3]*60+ +m[4]+.4:+m[1]*60+ +m[2]+2,t:m[5]}:null}).filter(Boolean)}
+const NOOV=!!PAGE.noOverlay,ovgen=a=>!NOOV&&gen(a);
 async function openOv(){
   const a=ads.find(x=>x.ad_name===sel);if(!a)return;
-  if(!OV){try{OV=await (await fetch('overlay.json')).json()}catch(e){OV={}}}
+  if(!OV){if(NOOV)OV={};else{try{OV=await (await fetch('overlay.json')).json()}catch(e){OV={}}}}
   const o=OV[a.ad_name]||{faces:[],cues:[],ar:9/16};
   cur={a,o,subs:segs(a.transcript)};
   const v=$('vid');v.src='videos/'+a.ad_name+'.mp4';
   $('stage').style.setProperty('--ar',o.ar||9/16);$('stage').style.width=`calc(min(78vh,720px) * ${o.ar||9/16})`;
-  $('ovt').textContent=(gen(a)?'Genuineness view: ':'')+label(a);
+  $('ovt').textContent=(ovgen(a)?'Genuineness view: ':'')+label(a);
   const cats=[...new Set(o.cues.map(c=>c.cat))];
-  $('side').innerHTML=gen(a)?cats.map(c=>`<div class="chip" id="ch-${esc(c)}"><b>${esc(CATS[c]||c)} <span>waiting</span></b><p></p></div>`).join(''):`<div class="chip"><b>No genuineness read</b><p>No real person on screen, so this ad is scored on product proof instead.</p></div>`;
+  $('side').innerHTML=NOOV?'':gen(a)?cats.map(c=>`<div class="chip" id="ch-${esc(c)}"><b>${esc(CATS[c]||c)} <span>waiting</span></b><p></p></div>`).join(''):`<div class="chip"><b>No genuineness read</b><p>No real person on screen, so this ad is scored on product proof instead.</p></div>`;
   const dur=o.dur||num(a.length_s)||10;
-  $('tl').innerHTML=gen(a)?cats.map((c,i)=>`<div class="lab" style="top:${2+i*18}px">${esc(CATS[c]||c)}</div><div class="row" style="top:${6+i*18}px">${o.cues.map((q,j)=>q.cat!==c?'':`<button data-t="${q.a}" aria-label="${esc((CATS[c]||c)+' at '+q.a+'s: '+tone(q.to))}" style="left:${q.a/dur*100}%;width:${Math.max(.8,(q.b-q.a)/dur*100)}%;background:${COL[tone(q.to)]||'#777'}"></button>`).join('')}</div>`).join('')+'<div class="ph" id="ph"></div>':'';
-  $('tl').style.height=gen(a)?(cats.length*18+16)+'px':'0';
-  $('ovnote').textContent=gen(a)?'Face and eye boxes come from face tracking on the video. The notes describe the delivery moment by moment. White leans natural, grey leans polished. Delivery notes are signals, not proof of honesty, and they no longer take points off.':'';
-  $('ov').classList.add('on');document.body.style.overflow='hidden';
+  $('tl').innerHTML=ovgen(a)?cats.map((c,i)=>`<div class="lab" style="top:${2+i*18}px">${esc(CATS[c]||c)}</div><div class="row" style="top:${6+i*18}px">${o.cues.map((q,j)=>q.cat!==c?'':`<button data-t="${q.a}" aria-label="${esc((CATS[c]||c)+' at '+q.a+'s: '+tone(q.to))}" style="left:${q.a/dur*100}%;width:${Math.max(.8,(q.b-q.a)/dur*100)}%;background:${COL[tone(q.to)]||'#777'}"></button>`).join('')}</div>`).join('')+'<div class="ph" id="ph"></div>':'';
+  $('tl').style.height=ovgen(a)?(cats.length*18+16)+'px':'0';
+  $('ovnote').textContent=ovgen(a)?'Face and eye boxes come from face tracking on the video. The notes describe the delivery moment by moment. White leans natural, grey leans polished. Delivery notes are signals, not proof of honesty, and they no longer take points off.':'';
+  $('ov').classList.toggle('nomtr',!ovgen(a));$('ov').classList.add('on');document.body.style.overflow='hidden';
   try{await v.play()}catch(e){}
   tick();
 }
@@ -475,11 +476,11 @@ function faceAt(F,t){
 function place(el,x,y,w,hh){el.hidden=false;el.style.left=x*100+'%';el.style.top=y*100+'%';el.style.width=w*100+'%';el.style.height=hh*100+'%'}
 function tick(){
   if(!cur)return;const v=$('vid'),t=v.currentTime,{a,o,subs}=cur;
-  const f=gen(a)?faceAt(o.faces,t):null;
+  const f=ovgen(a)?faceAt(o.faces,t):null;
   if(f){place($('fbox'),f[1],f[2],f[3],f[4]);(f[5]||[]).slice(0,2).forEach((e,i)=>place($('e'+i),e[0],e[1],e[2],e[3]));for(let i=(f[5]||[]).length;i<2;i++)$('e'+i).hidden=true}
   else{$('fbox').hidden=true;$('e0').hidden=true;$('e1').hidden=true}
   const s=subs.find(x=>t>=x.a&&t<x.b);$('sub2').textContent=s?s.t:'';
-  if(gen(a)){
+  if(ovgen(a)){
     let sc=0,nn=0;
     for(const q of o.cues){if(q.a<=t){nn++;sc+=q.to==='natural'?1:q.to==='scripted'?-1:0}}
     const lean=nn>=3?sc/nn:0;$('mneedle').style.left=(50+lean*45)+'%';
