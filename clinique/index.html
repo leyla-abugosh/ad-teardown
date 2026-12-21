@@ -266,7 +266,7 @@ h1,h2,h3{font-weight:400;letter-spacing:-.01em}
   <ol class="steps">
     <li><b>Pull every live ad</b><span>All 21 distinct English video ads Clinique Canada was running, from Meta&#x27;s public Ad Library. Exact duplicates and French versions were set aside.</span></li>
     <li><b>Score each one</b><span>Every ad is scored on hook, message, genuineness, call to action and claims, each backed by a timestamp and evidence, then stress-tested by arguing the other side.</span></li>
-    <li><b>Rank and compare</b><span>Ads are ranked on the same scorecard used for The Ordinary and MAV Beauty, so the three brands can be read side by side.</span></li>
+    <li><b>Check Instagram</b><span>None of the 21 ads show up among Clinique&#x27;s last 75 Reels, back to July. These are made for paid only, so there are no organic views to test them against.</span></li>
   </ol>
 </div>
 
@@ -304,7 +304,7 @@ h1,h2,h3{font-weight:400;letter-spacing:-.01em}
 <div class="band igonly" style="padding-bottom:40px">
   <section class="box">
     <h3>Rank in this review vs. what Instagram's audience did</h3>
-    <p class="note" style="margin:-4px 0 14px">The 7 ads that also ran as regular Reels on The Ordinary's Instagram. Views say how far it was pushed (three look boosted). Likes per 1K views says how much people liked what they saw.</p>
+    <p class="note" id="ignote" style="margin:-4px 0 14px">The 7 ads that also ran as regular Reels on The Ordinary's Instagram. Views say how far it was pushed (three look boosted). Likes per 1K views says how much people liked what they saw.</p>
     <div class="cmp" id="cmp"></div>
   </section>
 </div>
@@ -368,7 +368,7 @@ function renderList(){
   $('count').textContent=`${L.length} of ${ads.length} ads`;
   $('list').innerHTML=L.map((a,i)=>{
     const s=num(a.ad_score);
-    const sub=a.ig?`${fmtK(num(a.ig.views))} views · ${esc(a.ig.likes_per_1k_views)} likes per 1K`:`${esc(a.days_running)} days running · ads only`;
+    const sub=a.ig?`${fmtK(num(a.ig.views))} views${a.ig.likes_per_1k_views?` · ${esc(a.ig.likes_per_1k_views)} likes per 1K`:''}`:`${esc(a.days_running)} days running · ads only`;
     return `<li><button data-id="${esc(a.ad_name)}" aria-current="${sel===a.ad_name}">
       <img class="th" src="thumbs/${esc(a.ad_name)}.jpg" alt="">
       <span><span class="nm">${esc(label(a))}</span><span class="sub">${sub}</span></span>
@@ -396,18 +396,18 @@ function renderDetail(){
       <div class="meta">${esc(String(a.format).replace(/-/g,' '))} · ${esc(Math.round(num(a.length_s)))}s · live since ${esc(new Date(a.start_date+'T12:00:00').toLocaleDateString('en-CA',{month:'short',day:'numeric',year:'numeric'}))} (${esc(a.days_running)} days)${num(a.group_size)>1?` · version ${esc(a.version)}, ranked ${esc(a.rank_in_group)} of ${esc(a.group_size)}`:''}</div>
       <div class="big">
         <div><b>${ord(RANK[a.ad_name])}</b><small>of ${ads.length} ads</small></div>
-        ${a.ig?`<div><b>${fmtK(num(a.ig.views))}</b><small>Instagram views</small></div><div><b>${esc(a.ig.likes_per_1k_views)}</b><small>Likes per 1K views</small></div>`:''}
+        ${a.ig?`<div><b>${fmtK(num(a.ig.views))}</b><small>Instagram views</small></div>${a.ig.likes_per_1k_views?`<div><b>${esc(a.ig.likes_per_1k_views)}</b><small>Likes per 1K views</small></div>`:''}`:''}
       </div>
-      <div class="links">${ovgen(a)?'<button class="gbtn" id="gopen">Watch with genuineness overlay</button>':'<button class="gbtn" id="gopen">Play the ad</button>'}<a href="${esc(a.library_link)}" target="_blank" rel="noopener">Watch in Ad Library</a>${a.ig?`<a href="${esc(a.ig.reel_url)}" target="_blank" rel="noopener">Open the Reel</a>`:''}</div>
+      <div class="links">${ovgen(a)?'<button class="gbtn" id="gopen">Watch with genuineness overlay</button>':'<button class="gbtn" id="gopen">Play the ad</button>'}<a href="${esc(a.library_link)}" target="_blank" rel="noopener">Watch in Ad Library</a>${a.ig&&a.ig.reel_url?`<a href="${esc(a.ig.reel_url)}" target="_blank" rel="noopener">Open the Reel</a>`:''}</div>
     </div>
   </div>
   <section class="box"><h3>Why it ranks here</h3><div class="why2">${why(a)}</div></section>
   ${a.ig?`<section class="box"><h3>On Instagram</h3><div class="ig">
     <div><b>${fmtK(num(a.ig.views))}</b><small>Views</small></div>
-    <div><b>${Number(a.ig.likes).toLocaleString()}</b><small>Likes</small></div>
-    <div><b>${esc(a.ig.likes_per_1k_views)}</b><small>Likes per 1K views</small></div>
-    <div><b>${esc(a.ig.comments)}</b><small>Comments</small></div>
-  </div><p class="note">Posted as a Reel on ${esc(a.ig.reel_posted)}. Organic counts, which can include boosted views.</p></section>`:''}
+    <div><b>${a.ig.likes?Number(a.ig.likes).toLocaleString():'–'}</b><small>Likes</small></div>
+    <div><b>${esc(a.ig.likes_per_1k_views||'–')}</b><small>Likes per 1K views</small></div>
+    <div><b>${esc(a.ig.comments||'–')}</b><small>Comments</small></div>
+  </div><p class="note">${a.ig.on==='creator'?`Posted as a Reel on the creator's own account${a.ig.reel_posted?' on '+esc(a.ig.reel_posted):''}. The brand also ran it as a partnership ad, so the view count includes paid plays.${a.ig.likes?'':' Likes are hidden on this Reel.'}`:`Posted as a Reel on ${esc(a.ig.reel_posted)}. Organic counts, which can include boosted views.`}</p></section>`:''}
   ${a.transcript?`<section class="box"><h3>What's said</h3><div class="tr">${esc(tr)}</div></section>`:''}
   ${a.delivery_cues&&!NOOV?`<section class="box"><details><summary>Delivery notes (eyes, hands, voice)</summary><div class="cues">${cueRows(a.delivery_cues)}</div></details></section>`:''}
   ${unsure?`<section class="box"><details><summary>Open questions</summary><ul class="fl">${unsure}</ul></details></section>`:''}`;
@@ -427,11 +427,14 @@ function renderTop(d){
   const top=[...ads].sort((x,y)=>num(y.ad_score)-num(x.ad_score));const best=top.find(a=>gen(a));$('topad').dataset.id=best?best.ad_name:'';
   $('figs').innerHTML=[[ads.length,'live video ads scored'],[Math.max(...ads.map(a=>num(a.days_running))),'days the longest-running ad has been live'],[top.slice(0,5).filter(a=>gen(a)).length+' of 5','top ads show a real person','a'],(ig?[ig,'cross-checked on Instagram']:PAGE.fig4)].map(([b,s,c])=>`<div><b class="${c||''}">${esc(b)}</b><small>${esc(s)}</small></div>`).join('');
   if(!ig){document.querySelectorAll('.igonly').forEach(e=>e.remove());return}
-  const M=ads.filter(a=>a.ig).sort((x,y)=>num(y.ig.likes_per_1k_views)-num(x.ig.likes_per_1k_views));
-  const maxR=Math.max(...M.map(a=>num(a.ig.likes_per_1k_views)));
-  $('cmp').innerHTML=`<div class="cr h"><span></span><span>Rank in this review</span><span>Likes per 1K views</span></div>`+M.map(a=>`<div class="cr"><span>${esc(label(a))} <span class="note">${fmtK(num(a.ig.views))} views</span></span>
+  if(PAGE.igNote)$('ignote').textContent=PAGE.igNote;
+  if(PAGE.igTitle)$('ignote').previousElementSibling.textContent=PAGE.igTitle;
+  const BV=PAGE.igBar==='views',key=a=>num(BV?a.ig.views:a.ig.likes_per_1k_views);
+  const M=ads.filter(a=>a.ig).sort((x,y)=>key(y)-key(x));
+  const maxR=Math.max(...M.map(key));
+  $('cmp').innerHTML=`<div class="cr h"><span></span><span>Rank in this review</span><span>${BV?'Instagram views':'Likes per 1K views'}</span></div>`+M.map(a=>`<div class="cr"><span>${esc(label(a))} <span class="note">${BV?(a.ig.likes?Number(a.ig.likes).toLocaleString()+' likes':'likes hidden'):fmtK(num(a.ig.views))+' views'}</span></span>
     <div>${ord(RANK[a.ad_name])} of ${ads.length}</div>
-    <div style="display:flex;gap:8px;align-items:center"><div class="track" style="flex:1"><i class="lo" style="width:${num(a.ig.likes_per_1k_views)/maxR*100}%"></i></div><span>${esc(a.ig.likes_per_1k_views)}</span></div></div>`).join('');
+    <div style="display:flex;gap:8px;align-items:center"><div class="track" style="flex:1"><i class="lo" style="width:${key(a)/maxR*100}%"></i></div><span>${BV?fmtK(key(a)):esc(a.ig.likes_per_1k_views)}</span></div></div>`).join('');
 }
 function setFilter(f){filter=$('f-ig')?f:'all';['all','ig'].forEach(k=>$('f-'+k)&&$('f-'+k).setAttribute('aria-pressed',k===filter));save();renderList()}
 $('f-all').addEventListener('click',()=>setFilter('all'));
